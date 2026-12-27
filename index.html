@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bella Stay | Cozy Couple-Friendly Airbnb Rooms in Greater Noida</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #c06c5c; /* Warm terracotta / cozy tone */
+            --primary-dark: #a05244;
+            --secondary: #2c3e35; /* Deep sage/forest */
+            --bg-light: #faf7f2;
+            --text-dark: #2d2d2d;
+            --text-muted: #666666;
+            --white: #ffffff;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, .brand {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Navbar */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+        }
+
+        .brand {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--secondary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .brand span {
+            color: var(--primary);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            background-color: var(--primary);
+            color: var(--white);
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(192, 108, 92, 0.3);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--white);
+            color: var(--white);
+        }
+
+        .btn-outline:hover {
+            background: var(--white);
+            color: var(--text-dark);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(25, 25, 25, 0.55), rgba(25, 25, 25, 0.55)),
+                        url('https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white);
+            padding: 0 20px;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            animation: fadeInUp 1s ease;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(5px);
+            padding: 6px 18px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255,255,255,0.4);
+        }
+
+        .hero h1 {
+            font-size: 3.8rem;
+            margin-bottom: 20px;
+            line-height: 1.15;
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            margin-bottom: 35px;
+            font-weight: 300;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* Sections Common */
+        section {
+            padding: 85px 8%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--secondary);
+            margin-bottom: 10px;
+        }
+
+        .section-title p {
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Amenities Section */
+        .amenities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+        }
+
+        .amenity-card {
+            background: var(--white);
+            padding: 30px 20px;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease;
+        }
+
+        .amenity-card:hover {
+            transform: translateY(-6px);
+        }
+
+        .amenity-card i {
+            font-size: 2.2rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .amenity-card h3 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+        }
+
+        .amenity-card p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        /* Rooms Section */
+        .rooms {
+            background-color: var(--white);
+        }
+
+        .rooms-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .room-card {
+            background: var(--bg-light);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s;
+        }
+
+        .room-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .room-img {
+            height: 230px;
+            width: 100%;
+            object-fit: cover;
+        }
+
+        .room-info {
+            padding: 25px;
+        }
+
+        .room-info h3 {
+            font-size: 1.4rem;
+            color: var(--secondary);
+            margin-bottom: 10px;
+        }
+
+        .room-info p {
+            color: var(--text-muted);
+            font-size: 0.92rem;
+            margin-bottom: 18px;
+        }
+
+        .room-tags {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .tag {
+            background: #eaded8;
+            color: var(--secondary);
+            font-size: 0.78rem;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-weight: 500;
+        }
+
+        .room-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid #e2ddd5;
+            padding-top: 15px;
+        }
+
+        .price {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .price span {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+
+        /* Contact & Booking Section */
+        .contact-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            background: var(--white);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+        }
+
+        .contact-info h3 {
+            font-size: 1.8rem;
+            color: var(--secondary);
+            margin-bottom: 15px;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 22px;
+        }
+
+        .info-item i {
+            font-size: 1.2rem;
+            color: var(--primary);
+            margin-top: 5px;
+            width: 22px;
+        }
+
+        .info-item h4 {
+            font-size: 0.95rem;
+            color: var(--secondary);
+        }
+
+        .info-item a, .info-item p {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.95rem;
+        }
+
+        .info-item a:hover {
+            color: var(--primary);
+        }
+
+        .booking-form .form-group {
+            margin-bottom: 15px;
+        }
+
+        .booking-form label {
+            display: block;
+            font-size: 0.88rem;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+
+        .booking-form input, .booking-form select, .booking-form textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            outline: none;
+        }
+
+        .booking-form input:focus, .booking-form select:focus {
+            border-color: var(--primary);
+        }
+
+        /* Floating WhatsApp Button */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background-color: #25d366;
+            color: #FFF;
+            width: 60px;
+            height: 60px;
+            border-radius: 50px;
+            text-align: center;
+            font-size: 30px;
+            box-shadow: 0 5px 20px rgba(37, 211, 102, 0.4);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: transform 0.3s;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--secondary);
+            color: var(--white);
+            text-align: center;
+            padding: 35px 20px;
+        }
+
+        footer p {
+            font-size: 0.9rem;
+            opacity: 0.85;
+            margin-top: 8px;
+        }
+
+        .demo-note {
+            background: rgba(255, 255, 255, 0.1);
+            display: inline-block;
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin-top: 15px;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            nav ul {
+                display: none;
+            }
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            section {
+                padding: 60px 5%;
+            }
+            .contact-container {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <header>
+        <a href="#" class="brand"><i class="fa-solid fa-house-chimney-heart" style="color: var(--primary);"></i> Bella <span>Stay</span></a>
+        <nav>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#amenities">Amenities</a></li>
+                <li><a href="#rooms">Rooms</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+        <a href="#contact" class="btn">Book Now</a>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <div class="badge">✨ Cozy • Couple-Friendly • Private Airbnb Rooms</div>
+            <h1>Your Perfect Cozy Escape in Greater Noida</h1>
+            <p>Experience comfort, privacy, and aesthetic interiors right at Kaveri City Center, Delta 1. Safe, hygienic, and thoughtfully curated for couples and travelers.</p>
+            <div class="hero-buttons">
+                <a href="tel:9991881376" class="btn"><i class="fa-solid fa-phone"></i> Call to Book</a>
+                <a href="#rooms" class="btn btn-outline">Explore Rooms</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Amenities Section -->
+    <section id="amenities">
+        <div class="section-title">
+            <h2>Thoughtful Amenities</h2>
+            <p>Everything you need for a relaxed, hassle-free, and memorable stay.</p>
+        </div>
+        <div class="amenities-grid">
+            <div class="amenity-card">
+                <i class="fa-solid fa-heart"></i>
+                <h3>100% Couple-Friendly</h3>
+                <p>Complete privacy, safe environment, and hassle-free check-in process.</p>
+            </div>
+            <div class="amenity-card">
+                <i class="fa-solid fa-wifi"></i>
+                <h3>High-Speed Wi-Fi</h3>
+                <p>Seamless internet for workations, streaming, and staying connected.</p>
+            </div>
+            <div class="amenity-card">
+                <i class="fa-solid fa-tv"></i>
+                <h3>Smart TV & OTT</h3>
+                <p>Cozy movie nights with your favorite shows right from bed.</p>
+            </div>
+            <div class="amenity-card">
+                <i class="fa-solid fa-snowflake"></i>
+                <h3>AC & Climate Control</h3>
+                <p>Comfortable room temperature in every season.</p>
+            </div>
+            <div class="amenity-card">
+                <i class="fa-solid fa-pump-soap"></i>
+                <h3>Clean & Hygienic</h3>
+                <p>Fresh linens, sanitized bathrooms, and spotless rooms before every stay.</p>
+            </div>
+            <div class="amenity-card">
+                <i class="fa-solid fa-utensils"></i>
+                <h3>Kitchenette / Mini Fridge</h3>
+                <p>Essential setup for quick snacks, tea/coffee, and chilled drinks.</p>
+            </div>
+            <div class="amenity-card">
+                <i class="fa-solid fa-square-parking"></i>
+                <h3>Parking Available</h3>
+                <p>Convenient parking access right near Kaveri City Center.</p>
+            </div>
+            <div class="amenity-card">
+                <i class="fa-solid fa-clock"></i>
+                <h3>Flexible Check-In</h3>
+                <p>Smooth coordination for day-use or overnight stays.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rooms Section -->
+    <section class="rooms" id="rooms">
+        <div class="section-title">
+            <h2>Our Aesthetic Stays</h2>
+            <p>Choose a cozy setup tailored to your comfort (Demo pricing shown below).</p>
+        </div>
+        <div class="rooms-grid">
+            <div class="room-card">
+                <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=800&q=80" alt="Cozy Couple Suite" class="room-img">
+                <div class="room-info">
+                    <h3>Cozy Couple Suite</h3>
+                    <p>Warm ambient lighting, plush queen bed, Smart TV, and a serene private atmosphere.</p>
+                    <div class="room-tags">
+                        <span class="tag">Queen Bed</span>
+                        <span class="tag">Wi-Fi</span>
+                        <span class="tag">AC</span>
+                        <span class="tag">Private Bath</span>
+                    </div>
+                    <div class="room-footer">
+                        <div class="price">₹1,999 <span>/ night*</span></div>
+                        <a href="#contact" class="btn" style="padding: 8px 18px; font-size: 0.85rem;">Reserve</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="room-card">
+                <img src="https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=800&q=80" alt="Aesthetic Studio Room" class="room-img">
+                <div class="room-info">
+                    <h3>Aesthetic Studio Room</h3>
+                    <p>Spacious modern studio designed for weekend getaways, movie nights, and long stays.</p>
+                    <div class="room-tags">
+                        <span class="tag">King Bed</span>
+                        <span class="tag">Kitchenette</span>
+                        <span class="tag">Smart TV</span>
+                    </div>
+                    <div class="room-footer">
+                        <div class="price">₹2,499 <span>/ night*</span></div>
+                        <a href="#contact" class="btn" style="padding: 8px 18px; font-size: 0.85rem;">Reserve</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="room-card">
+                <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=800&q=80" alt="Signature Bella Room" class="room-img">
+                <div class="room-info">
+                    <h3>Signature Bella Room</h3>
+                    <p>Our finest room with curated decor, cozy seating corner, and top-tier comfort.</p>
+                    <div class="room-tags">
+                        <span class="tag">Luxury Decor</span>
+                        <span class="tag">Seating Area</span>
+                        <span class="tag">24x7 Support</span>
+                    </div>
+                    <div class="room-footer">
+                        <div class="price">₹2,999 <span>/ night*</span></div>
+                        <a href="#contact" class="btn" style="padding: 8px 18px; font-size: 0.85rem;">Reserve</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Quick Booking Section -->
+    <section id="contact">
+        <div class="section-title">
+            <h2>Book Your Stay</h2>
+            <p>Send a quick inquiry directly to our WhatsApp or call us anytime.</p>
+        </div>
+
+        <div class="contact-container">
+            <div class="contact-info">
+                <h3>Get in Touch</h3>
+                <p style="color: var(--text-muted); margin-bottom: 25px;">Have questions about availability, timings, or custom decor? Reach out to us directly.</p>
+                
+                <div class="info-item">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <div>
+                        <h4>Address</h4>
+                        <p>Kaveri City Center, Delta 1, Greater Noida, Uttar Pradesh</p>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <i class="fa-solid fa-phone"></i>
+                    <div>
+                        <h4>Call / WhatsApp</h4>
+                        <p><a href="tel:9991881376">+91 99918 81376</a></p>
+                        <p><a href="tel:8307955959">+91 83079 55959</a></p>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <i class="fa-solid fa-envelope"></i>
+                    <div>
+                        <h4>Email</h4>
+                        <p><a href="mailto:bellastay@gmail.com">bellastay@gmail.com</a></p>
+                    </div>
+                </div>
+            </div>
+
+            <form class="booking-form" id="whatsappForm">
+                <div class="form-group">
+                    <label for="name">Your Name</label>
+                    <input type="text" id="name" placeholder="Enter your name" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" placeholder="Enter your mobile number" required>
+                </div>
+                <div class="form-group">
+                    <label for="room">Select Room Type</label>
+                    <select id="room">
+                        <option value="Cozy Couple Suite">Cozy Couple Suite</option>
+                        <option value="Aesthetic Studio Room">Aesthetic Studio Room</option>
+                        <option value="Signature Bella Room">Signature Bella Room</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="date">Check-in Date</label>
+                    <input type="date" id="date" required>
+                </div>
+                <button type="submit" class="btn" style="width: 100%;"><i class="fa-brands fa-whatsapp"></i> Send Booking Inquiry on WhatsApp</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Floating WhatsApp Icon -->
+    <a href="https://wa.me/919991881376?text=Hi%20Bella%20Stay!%20I%20would%20like%20to%20inquire%20about%20room%20availability." class="whatsapp-float" target="_blank" title="Chat on WhatsApp">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- Footer -->
+    <footer>
+        <h3 style="font-size: 1.6rem;">Bella Stay</h3>
+        <p>Kaveri City Center, Delta 1, Greater Noida</p>
+        <p>&copy; 2026 Bella Stay Airbnb Rooms. All rights reserved.</p>
+        <div class="demo-note">⚡ Demo Website Preview — Prices & room photos are sample placeholders for presentation.</div>
+    </footer>
+
+    <!-- Simple JS for WhatsApp Form Submission -->
+    <script>
+        document.getElementById('whatsappForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const phone = document.getElementById('phone').value;
+            const room = document.getElementById('room').value;
+            const date = document.getElementById('date').value;
+
+            const message = `Hi Bella Stay! I'd like to book a room.%0A%0A*Name:* ${name}%0A*Phone:* ${phone}%0A*Room:* ${room}%0A*Check-in Date:* ${date}`;
+            
+            // Opens WhatsApp chat with pre-filled details
+            const whatsappURL = `https://wa.me/919991881376?text=${message}`;
+            window.open(whatsappURL, '_blank');
+        });
+    </script>
+</body>
+</html>
